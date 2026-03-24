@@ -1,0 +1,5 @@
+{
+  "name": "Design Ops Assistant - Softplan",
+  "description": "Agente inteligente para coleta de demandas e geração de briefings de design baseados no Playbook e SLA da Softplan.",
+  "requestFramePermissions": []
+}
