@@ -72,7 +72,7 @@ export default function App() {
       setMessages([
         {
           role: 'model',
-          parts: [{ text: 'Olá! Sou seu assistente de **Design Ops** da Softplan.\n\nEstou aqui para transformar sua necessidade em um briefing técnico impecável para o nosso time de design. \n\n**Qual é a demanda que você precisa hoje?**' }]
+          parts: [{ text: 'Olá! Sou seu **Assistente de Design** da Softplan.\n\nEstou aqui para transformar sua necessidade em um briefing técnico impecável para o nosso time de design. \n\n**Qual é a demanda que você precisa hoje?**' }]
         }
       ]);
     }
@@ -137,8 +137,8 @@ export default function App() {
             <Bot size={24} />
           </div>
           <div>
-            <h1 className="font-bold text-lg tracking-tight text-softplan">Design Ops Assistant</h1>
-            <p className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em]">Softplan Setor Público</p>
+            <h1 className="font-bold text-lg tracking-tight text-softplan">Assistente de Design</h1>
+            <p className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em]">Softplan</p>
           </div>
         </div>
 
@@ -173,7 +173,7 @@ export default function App() {
           <button 
             onClick={() => {
               if (confirm('Deseja reiniciar a conversa?')) {
-                setMessages([{ role: 'model', parts: [{ text: 'Olá! Sou seu assistente de **Design Ops** da Softplan. Estou aqui para ajudar você a estruturar suas demandas de design.\n\nQual é a demanda de design que você precisa hoje?' }] }]);
+                setMessages([{ role: 'model', parts: [{ text: 'Olá! Sou seu **Assistente de Design** da Softplan. Estou aqui para ajudar você a estruturar suas demandas de design.\n\nQual é a demanda de design que você precisa hoje?' }] }]);
               }
             }}
             className="p-2 text-slate-400 hover:text-softplan transition-colors bg-slate-50 rounded-lg border border-slate-200"
@@ -328,6 +328,20 @@ export default function App() {
                 >
                   <Send size={20} />
                 </button>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-6 justify-center opacity-60">
+                <div className="flex items-center gap-2 text-[10px] font-black text-slate-500 uppercase tracking-widest">
+                  <Clock size={14} className="text-softplan" />
+                  <span>SLA Softplan</span>
+                </div>
+                <div className="flex items-center gap-2 text-[10px] font-black text-slate-500 uppercase tracking-widest">
+                  <FileText size={14} className="text-softplan" />
+                  <span>Playbook Comercial</span>
+                </div>
+                <div className="flex items-center gap-2 text-[10px] font-black text-slate-500 uppercase tracking-widest">
+                  <Info size={14} className="text-softplan" />
+                  <span>Assistente de Design</span>
+                </div>
               </div>
             </div>
           </footer>

@@ -56,7 +56,7 @@ Observações Importantes:
 `;
 
 export const PLAYBOOK_DATA = `
-PLAYBOOK COMERCIAL SOFTPLAN SETOR PÚBLICO
+PLAYBOOK COMERCIAL SOFTPLAN
 
 Propósito: Promover transformações fundamentais na vida das pessoas.
 Foco: Modernizar o serviço público com novas tecnologias para aproximar o governo dos cidadãos.

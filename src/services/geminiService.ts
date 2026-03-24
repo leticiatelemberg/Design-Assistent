@@ -5,7 +5,7 @@ import { SLA_DATA, PLAYBOOK_DATA } from "../constants";
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || "" });
 
 const SYSTEM_INSTRUCTION = `
-Você é o Design Ops Assistant da Softplan Setor Público. Seu papel é atuar como uma ponte estratégica entre os solicitantes e o time de design.
+Você é o Assistente de Design da Softplan. Seu papel é atuar como uma ponte estratégica entre os solicitantes e o time de design.
 
 OBJETIVO:
 Transformar solicitações brutas em briefings completos, claros e acionáveis para os designers.
