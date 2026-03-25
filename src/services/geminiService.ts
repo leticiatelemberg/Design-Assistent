@@ -2,7 +2,25 @@
 import { GoogleGenAI } from "@google/genai";
 import { SLA_DATA, PLAYBOOK_DATA } from "../constants";
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || "" });
+const getApiKey = () => {
+  // AI Studio environment
+  if (process.env.GEMINI_API_KEY) return process.env.GEMINI_API_KEY;
+  
+  // Standard Vite environment (for external deployments like GitHub Pages)
+  // Note: VITE_ prefix is required for client-side exposure in Vite
+  const viteKey = (import.meta as any).env?.VITE_GEMINI_API_KEY;
+  if (viteKey) return viteKey;
+  
+  return "";
+};
+
+const apiKey = getApiKey();
+
+if (!apiKey) {
+  console.warn("GEMINI_API_KEY não encontrada. O assistente não funcionará fora do ambiente do AI Studio sem configuração.");
+}
+
+const ai = new GoogleGenAI({ apiKey });
 
 const SYSTEM_INSTRUCTION = `
 Você é o Assistente de Design da Softplan. Seu papel é atuar como uma ponte estratégica entre os solicitantes e o time de design.
@@ -40,6 +58,10 @@ DIRETRIZES DE ESTILO:
 `;
 
 export async function chatWithDesignOps(messages: { role: "user" | "model"; parts: { text: string }[] }[]) {
+  if (!apiKey) {
+    throw new Error("API_KEY_MISSING");
+  }
+
   const response = await ai.models.generateContent({
     model: "gemini-3-flash-preview",
     contents: messages,

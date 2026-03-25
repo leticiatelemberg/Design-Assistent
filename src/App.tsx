@@ -94,11 +94,17 @@ export default function App() {
     try {
       const responseText = await chatWithDesignOps(newMessages);
       setMessages([...newMessages, { role: 'model', parts: [{ text: responseText }] }]);
-    } catch (error) {
+    } catch (error: any) {
       console.error("Chat error:", error);
+      let errorMessage = 'Desculpe, ocorreu um erro ao processar sua mensagem. Por favor, tente novamente.';
+      
+      if (error.message === 'API_KEY_MISSING') {
+        errorMessage = '⚠️ **Erro de Configuração:** A chave da API do Gemini não foi encontrada.\n\nSe você publicou este projeto no GitHub ou em outro servidor, você precisa configurar a variável de ambiente `VITE_GEMINI_API_KEY` nas configurações do seu provedor de hospedagem ou no arquivo `.env`.';
+      }
+      
       setMessages([...newMessages, { 
         role: 'model', 
-        parts: [{ text: 'Desculpe, ocorreu um erro ao processar sua mensagem. Por favor, tente novamente.' }] 
+        parts: [{ text: errorMessage }] 
       }]);
     } finally {
       setIsLoading(false);
